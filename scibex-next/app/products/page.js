@@ -3,12 +3,15 @@ import PageHero from "@/components/PageHero";
 import { Reveal, SectionHead } from "@/components/UI";
 import { CtaBand } from "@/components/Sections";
 import { divisions } from "@/lib/site-data";
+import { normalizeProductName } from "@/lib/product-name.mjs";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata = {
+export const metadata = createPageMetadata({
   title: "Products",
   description:
     "SCIBEX functional beverage brands HerVolt, SugarShield and VigorX, alongside healthcare and Ayurvedic product directions across the group.",
-};
+  path: "/products/",
+});
 
 const beverages = divisions.find((d) => d.slug === "functional-beverages");
 
@@ -33,7 +36,7 @@ export default function ProductsPage() {
             {beverages.products.map((p, i) => (
               <Reveal key={p.name} delay={i * 0.08}>
                 <div className="bg-gradient-to-br from-navy to-navy-mid text-white rounded-xl p-8 h-full">
-                  <div className="font-serif text-2xl text-gold-soft mb-2">{p.name}</div>
+                  <div className="font-serif text-2xl text-gold-soft mb-2">{normalizeProductName(p.name)}</div>
                   <p className="text-slate-300 text-sm">{p.desc}</p>
                 </div>
               </Reveal>

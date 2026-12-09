@@ -2,12 +2,14 @@ import PageHero from "@/components/PageHero";
 import { Reveal, SectionHead } from "@/components/UI";
 import { CtaBand } from "@/components/Sections";
 import { news } from "@/lib/site-data";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata = {
+export const metadata = createPageMetadata({
   title: "News & Media",
   description:
     "Latest news and media updates from SCIBEX Biosciences Group and its five divisions.",
-};
+  path: "/news-media/",
+});
 
 export default function NewsPage() {
   return (

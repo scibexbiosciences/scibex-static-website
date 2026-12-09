@@ -9,15 +9,19 @@ import { BrandMark } from "@/components/UI";
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
   }, [mobileOpen]);
 
   return (
@@ -56,7 +60,13 @@ export default function Header() {
           {/* Desktop nav */}
           <nav className="hidden lg:flex items-center gap-1">
             {nav.map((item) => (
-              <div key={item.label} className="relative group">
+              <div
+                key={item.label}
+                className="relative group"
+                onBlur={(event) => {
+                  if (!event.currentTarget.contains(event.relatedTarget)) setOpenMenu(null);
+                }}
+              >
                 {item.href ? (
                   <Link
                     href={item.href}
@@ -65,17 +75,26 @@ export default function Header() {
                     {item.label}
                   </Link>
                 ) : (
-                  <button className="flex items-center gap-1.5 px-3.5 py-2.5 text-sm font-medium text-ink rounded hover:text-medical hover:bg-paper transition-colors">
+                  <button
+                    type="button"
+                    aria-expanded={openMenu === item.label}
+                    onClick={() => setOpenMenu((current) => current === item.label ? null : item.label)}
+                    className="flex items-center gap-1.5 px-3.5 py-2.5 text-sm font-medium text-ink rounded hover:text-medical hover:bg-paper transition-colors"
+                  >
                     {item.label}
-                    <ChevronDown className="w-3.5 h-3.5 opacity-50 group-hover:rotate-180 transition-transform" />
+                    <ChevronDown className={`w-3.5 h-3.5 opacity-50 transition-transform ${openMenu === item.label ? "rotate-180" : ""}`} />
                   </button>
                 )}
                 {item.children && (
-                  <div className="absolute top-[calc(100%+8px)] left-1/2 -translate-x-1/2 translate-y-2 group-hover:translate-y-0 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 bg-white border border-navy/10 rounded-lg shadow-lg min-w-[280px] p-2.5">
+                  <div
+                    className="nav-dropdown absolute top-[calc(100%+8px)] left-1/2 bg-white border border-navy/10 rounded-lg shadow-lg min-w-[280px] p-2.5"
+                    data-open={openMenu === item.label}
+                  >
                     {item.children.map((c) => (
                       <Link
                         key={c.href}
                         href={c.href}
+                        onClick={() => setOpenMenu(null)}
                         className="block px-3.5 py-2.5 rounded-md hover:bg-paper hover:text-medical transition-colors"
                       >
                         <span className="block text-sm font-medium">{c.label}</span>
@@ -106,9 +125,12 @@ export default function Header() {
               Partner With Us
             </Link>
             <button
+              type="button"
               className="lg:hidden p-2 text-navy"
               onClick={() => setMobileOpen((v) => !v)}
-              aria-label="Toggle menu"
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-navigation"
             >
               {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -118,7 +140,7 @@ export default function Header() {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="lg:hidden fixed inset-x-0 top-[74px] bottom-0 bg-white z-[99] overflow-y-auto px-6 py-6">
+        <nav id="mobile-navigation" aria-label="Mobile navigation" className="lg:hidden fixed inset-x-0 top-[74px] bottom-0 bg-white z-[99] overflow-y-auto px-6 py-6">
           {nav.map((item) => (
             <div key={item.label}>
               {item.href ? (
@@ -163,7 +185,7 @@ export default function Header() {
           >
             Partner With Us
           </Link>
-        </div>
+        </nav>
       )}
     </>
   );

@@ -7,13 +7,13 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        navy: { DEFAULT: "#0a1f44", deep: "#06132b", mid: "#102a55" },
-        medical: { DEFAULT: "#1466b8", bright: "#2b8fe0" },
-        emerald: { DEFAULT: "#10806a", bright: "#16a085" },
-        gold: { DEFAULT: "#c9a24b", soft: "#e2c987" },
-        paper: { DEFAULT: "#f6f7f9", warm: "#eef1f4" },
-        ink: "#0d1b2e",
-        slate: { DEFAULT: "#5b6878" },
+        navy: { DEFAULT: "#202833", deep: "#11161c", mid: "#2a3440" },
+        medical: { DEFAULT: "#49bfd0", bright: "#68d4df" },
+        emerald: { DEFAULT: "#8474d8", bright: "#a193ed" },
+        gold: { DEFAULT: "#8474d8", soft: "#b2a7f0" },
+        paper: { DEFAULT: "#f4f7f8", warm: "#e9eff1" },
+        ink: "#19212a",
+        slate: { DEFAULT: "#5a6772" },
       },
       fontFamily: {
         serif: ["var(--font-fraunces)", "Georgia", "serif"],

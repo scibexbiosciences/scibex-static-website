@@ -1,7 +1,7 @@
 # SCIBEX Biosciences Group — Corporate Website
 
 A production-ready, multi-page corporate website for **SCIBEX Biosciences Group**, built with
-Next.js 14 (App Router), React, Tailwind CSS, Framer Motion and Lucide icons.
+Next.js (App Router), React, Tailwind CSS, Framer Motion and Lucide icons.
 
 > *"Where Modern Science Meets Timeless Wellness"*
 
@@ -9,7 +9,7 @@ Next.js 14 (App Router), React, Tailwind CSS, Framer Motion and Lucide icons.
 
 ## Tech stack
 
-- **Next.js 14** — App Router, server components, file-based routing
+- **Next.js** — App Router, server components, file-based routing
 - **React 18**
 - **Tailwind CSS** — custom SCIBEX brand tokens (navy / medical blue / emerald / gold)
 - **Framer Motion** — page-load and scroll-reveal animations
@@ -24,10 +24,7 @@ Next.js 14 (App Router), React, Tailwind CSS, Framer Motion and Lucide icons.
 # 1. Install dependencies
 npm install
 
-# 2. (Optional) configure environment
-cp .env.example .env.local
-
-# 3. Run the development server
+# 2. Run the development server
 npm run dev
 ```
 
@@ -52,7 +49,6 @@ scibex-next/
 │   ├── not-found.js           # 404 page
 │   ├── sitemap.js             # Dynamic sitemap
 │   ├── robots.js              # robots.txt
-│   ├── api/contact/route.js   # Contact form API endpoint
 │   ├── about/                 # About SCIBEX
 │   ├── leadership/            # Leadership
 │   ├── group-companies/       # Group companies overview
@@ -74,25 +70,37 @@ scibex-next/
 └── public/                    # Add logo files and images here
 ```
 
-All company content — divisions, leadership, addresses, navigation, metrics, news — lives in
-**`lib/site-data.js`**. Edit that one file to update content site-wide.
+Most company content — divisions, addresses, navigation, metrics and news — lives in
+**`lib/site-data.js`**.
+
+---
+
+## Editing guide
+
+- **Leadership:** edit the ordered `leaders` list in `lib/leadership-data.mjs`. It feeds both the
+  homepage and `/leadership`; use approved headshots only if they are supplied in `public/`.
+- **Product labels:** update the division product names and tags in `lib/site-data.js`. Public
+  components normalize a trailing `™` or ` TM` through `lib/product-name.mjs`.
+- **Motion:** adjust the hero point-field timing in `app/globals.css` and scroll-reveal behavior in
+  `components/UI.js`. Keep the static/reduced-motion presentation intact.
+- **Audio:** `components/SoundToggle.js` creates its quiet ambient audio only after an explicit
+  opt-in (or a saved opt-in), remembers the choice, and pauses when the page is hidden.
+- **Platform diagram:** the conceptual, non-clinical roadmap sequence is in
+  `components/PlatformSequence.js`; keep its conceptual disclosure visible.
+- **Website assistant:** update local, site-grounded replies in `lib/chatbot-replies.mjs` and
+  the accessible chat interface in `components/ChatWidget.js`. It uses no external AI or email
+  service.
+- **Beverage product images:** update the `beverageProducts` list in `components/DivisionPage.js`
+  and store corresponding assets in `public/images/functional-beverages/products/`.
+
+Run the focused content tests with `npm test` and the site-wide lint check with `npm run lint`.
 
 ---
 
 ## Contact form
 
-The form posts to the server-side API route at `app/api/contact/route.js`.
-
-- **By default** the route validates the submission, logs it to the server console, and returns
-  `{ delivered: false }`. The client then falls back to opening the visitor's email client
-  (`mailto:` to `business@scibexbiosciences.com`).
-- **To deliver email automatically:** install a mail library and wire it into the marked
-  *"EMAIL DELIVERY INTEGRATION POINT"* block in the route, then set the `SMTP_*` variables in
-  `.env.local`. Return `{ delivered: true }` once a send succeeds.
-
-```bash
-npm install nodemailer   # example transactional option
-```
+The contact form prepares an email addressed to `business@scibexbiosciences.com` in the
+visitor's email app. No server-side email integration, API key, or automatic storage is used.
 
 ---
 
@@ -101,30 +109,31 @@ npm install nodemailer   # example transactional option
 The supplied company logos are **already integrated** and live in `public/`:
 
 - `logo-scibex.png` / `logo-scibex-white.png` — master group logo (navy + white versions)
-- `logo-truvedika.png` — TruVedika division
-- `logo-imex.png` — SCIBEX IMEX division
-- `logo-quantum.png` — SCIBEX Quantum Intelligence division
+- `logo-pharma-division.png` — SCIBEX Pharma
+- `logo-truvedika-division.jpg` — TruVedika
+- `logo-imex-division.png` — SCIBEX IMEX
+- `logo-ai-division.png` — SCIBEX Quantum Intelligence
 
-The header uses the navy master logo; the footer uses the white version. TruVedika, IMEX
-and Quantum Intelligence display their own logos on their division pages. SCIBEX Pharma and
-Functional Beverages have no separate logo and use brand icon glyphs for visual consistency.
+The header uses the navy master logo; the footer uses the white version. The four divisions
+with supplied logos display them on their individual pages and the Group Companies page.
+Functional Beverages intentionally keeps its beverage icon and has no division logo.
 
-Logos were converted from the original JPGs to transparent-background PNGs. If you have
-higher-resolution or vector (SVG) versions — especially of the IMEX logo, which was supplied
-at low resolution — replacing the files in `public/` with the same names will upgrade them
-automatically.
+Division logo paths are maintained in `lib/site-data.js`. Keep the logo cards on a light
+background so the supplied artwork remains legible.
 
 ---
 
 ## Deployment
 
-Deploys cleanly to **Vercel** (recommended for Next.js) or any Node host:
+The site is statically exported for GitHub Pages:
 
 ```bash
-npm run build && npm run start
+npm run build
 ```
 
-On Vercel, add the same environment variables from `.env.example` in the project settings.
+The output is written to `out/`. The repository's Pages source must be set to **GitHub Actions**
+for the deployment workflow in `.github/workflows/pages.yml` to publish it. No environment
+variables are required.
 
 ---
 

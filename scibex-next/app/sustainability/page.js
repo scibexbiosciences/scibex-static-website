@@ -1,12 +1,14 @@
 import PageHero from "@/components/PageHero";
 import { Reveal, SectionHead } from "@/components/UI";
 import { CtaBand } from "@/components/Sections";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata = {
+export const metadata = createPageMetadata({
   title: "Sustainability",
   description:
     "SCIBEX Biosciences Group's commitments to responsible, sustainable growth across healthcare, wellness and trade.",
-};
+  path: "/sustainability/",
+});
 
 const commitments = [
   { t: "Responsible sourcing", d: "Working toward responsible, traceable sourcing across Ayurvedic and nutraceutical supply chains." },
@@ -49,7 +51,7 @@ export default function SustainabilityPage() {
           </div>
           <Reveal>
             <p className="text-xs text-slate text-center mt-10 max-w-2xl mx-auto">
-              These statements describe SCIBEX's intended commitments and direction of travel. They
+              These statements describe SCIBEX&apos;s intended commitments and direction of travel. They
               are aspirational and do not represent certified environmental or social claims.
             </p>
           </Reveal>

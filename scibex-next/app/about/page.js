@@ -4,12 +4,14 @@ import Metrics from "@/components/Metrics";
 import { Reveal, SectionHead } from "@/components/UI";
 import { CtaBand } from "@/components/Sections";
 import { company } from "@/lib/site-data";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata = {
+export const metadata = createPageMetadata({
   title: "About SCIBEX",
   description:
     "SCIBEX Biosciences Group is an integrated global biosciences, healthcare, wellness, AI and trade group operating across India and the USA.",
-};
+  path: "/about/",
+});
 
 const pillars = [
   { t: "Integrity", d: "Honest communication and responsible claims across every division and market." },

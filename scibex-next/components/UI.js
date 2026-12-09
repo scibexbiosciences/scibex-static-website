@@ -1,16 +1,17 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 // --- Scroll reveal wrapper ---
 export function Reveal({ children, delay = 0, className = "" }) {
+  const reduceMotion = useReducedMotion();
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 30 }}
+      whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: reduceMotion ? 0 : 0.7, delay: reduceMotion ? 0 : delay, ease: [0.16, 1, 0.3, 1] }}
       className={className}
     >
       {children}
@@ -20,14 +21,15 @@ export function Reveal({ children, delay = 0, className = "" }) {
 
 // --- Staggered group ---
 export function Stagger({ children, className = "" }) {
+  const reduceMotion = useReducedMotion();
   return (
     <motion.div
-      initial="hidden"
+      initial={reduceMotion ? "show" : "hidden"}
       whileInView="show"
       viewport={{ once: true, amount: 0.15 }}
       variants={{
         hidden: {},
-        show: { transition: { staggerChildren: 0.09 } },
+        show: { transition: { staggerChildren: reduceMotion ? 0 : 0.09 } },
       }}
       className={className}
     >
@@ -37,11 +39,12 @@ export function Stagger({ children, className = "" }) {
 }
 
 export function StaggerItem({ children, className = "" }) {
+  const reduceMotion = useReducedMotion();
   return (
     <motion.div
       variants={{
         hidden: { opacity: 0, y: 28 },
-        show: { opacity: 1, y: 0, transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] } },
+        show: { opacity: 1, y: 0, transition: { duration: reduceMotion ? 0 : 0.65, ease: [0.16, 1, 0.3, 1] } },
       }}
       className={className}
     >

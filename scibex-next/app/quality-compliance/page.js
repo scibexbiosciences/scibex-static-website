@@ -2,12 +2,14 @@ import PageHero from "@/components/PageHero";
 import { Reveal, SectionHead } from "@/components/UI";
 import { CtaBand } from "@/components/Sections";
 import { qualityPrinciples } from "@/lib/site-data";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata = {
+export const metadata = createPageMetadata({
   title: "Quality & Compliance",
   description:
     "SCIBEX Biosciences Group's approach to quality and compliance — GMP-aligned partnerships, documentation systems, regulatory readiness and transparency.",
-};
+  path: "/quality-compliance/",
+});
 
 export default function QualityPage() {
   return (
