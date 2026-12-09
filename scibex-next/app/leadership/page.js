@@ -1,12 +1,14 @@
 import PageHero from "@/components/PageHero";
 import { Reveal } from "@/components/UI";
 import { LeadershipBlock, CtaBand } from "@/components/Sections";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata = {
+export const metadata = createPageMetadata({
   title: "Leadership",
   description:
     "Meet the founders and leadership of SCIBEX Biosciences Group — operating under one ownership, governance and strategic vision.",
-};
+  path: "/leadership/",
+});
 
 export default function LeadershipPage() {
   return (

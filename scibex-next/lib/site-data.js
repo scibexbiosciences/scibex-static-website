@@ -1,5 +1,6 @@
 // lib/site-data.js
-// Single source of truth for SCIBEX Biosciences Group content.
+// Shared source for divisions, navigation, company details and news.
+import { leaders } from "./leadership-data.mjs";
 
 export const company = {
   name: "SCIBEX Biosciences Group",
@@ -40,6 +41,7 @@ export const company = {
 // Primary navigation with mega-menu groupings.
 export const nav = [
   { label: "Home", href: "/" },
+  { label: "Platform", href: "/quantum-intelligence" },
   {
     label: "About",
     children: [
@@ -98,6 +100,19 @@ export const divisions = [
       "Future export-ready operations",
     ],
     tags: ["Prescription", "Generics", "Clinical"],
+    logo: "/logo-pharma-division.png",
+    logoBg: "light",
+    pharmaCategories: [
+      { name: "Antibiotics", image: "/images/pharma/01-antibiotics.png" },
+      { name: "Nutritional", image: "/images/pharma/02-nutritional.png" },
+      { name: "Anti Ulcerant", image: "/images/pharma/03-anti-ulcerant.png" },
+      { name: "Gynec Range", image: "/images/pharma/04-gynec-range.png" },
+      { name: "Pain Killer", image: "/images/pharma/05-pain-killer.png" },
+      { name: "Cough/Cold", image: "/images/pharma/06-cough-cold.png" },
+      { name: "Injectable", image: "/images/pharma/07-injectable.png" },
+      { name: "Others", image: "/images/pharma/08-others.png" },
+    ],
+    pharmaContactPhone: "+91- 9974062755",
   },
   {
     slug: "truvedika",
@@ -120,7 +135,7 @@ export const divisions = [
       "Natural health innovation",
     ],
     tags: ["Ayurveda", "Herbal", "Preventive"],
-    logo: "/logo-truvedika.png",
+    logo: "/logo-truvedika-division.jpg",
     logoBg: "light",
     externalSite: "https://www.truvedika.com",
   },
@@ -148,11 +163,11 @@ export const divisions = [
       "Sports hydration products",
       "Functional soft drinks",
     ],
-    tags: ["HerVolt™", "SugarShield™", "VigorX™"],
+    tags: ["HerVolt", "SugarShield", "VigorX"],
     products: [
-      { name: "HerVolt™", desc: "Women's Hormonal Energy & Wellness Drink" },
-      { name: "SugarShield™", desc: "Smart Glucose Support Functional Drink" },
-      { name: "VigorX™", desc: "Men's Vitality & Performance Energy Drink" },
+      { name: "HerVolt", desc: "Women's Hormonal Energy & Wellness Drink" },
+      { name: "SugarShield", desc: "Smart Glucose Support Functional Drink" },
+      { name: "VigorX", desc: "Men's Vitality & Performance Energy Drink" },
     ],
   },
   {
@@ -181,7 +196,7 @@ export const divisions = [
       "B2B healthcare trade",
     ],
     tags: ["Import", "Export", "Distribution"],
-    logo: "/logo-imex.png",
+    logo: "/logo-imex-division.png",
     logoBg: "light",
   },
   {
@@ -207,26 +222,13 @@ export const divisions = [
       "Preventive care technology",
     ],
     tags: ["AI Vision", "Biosensors", "Preventive"],
-    logo: "/logo-quantum.png",
+    logo: "/logo-ai-division.png",
     logoBg: "light",
   },
 ];
 
-// Leadership.
-export const chairman = {
-  name: "Mr. Hemant R. Shah",
-  role: "Founder & Chairman",
-  bio: "Founder and Chairman of SCIBEX Biosciences Group, providing unified strategic direction across every division — and serving as Managing Director of SCIBEX Pharma and Co-Founder & Managing Director of TruVedika.",
-};
-
-export const leaders = [
-  { name: "Mrs. Asha Shah", role: "Founder", entity: "TruVedika", theme: "tru" },
-  { name: "Mr. Hemant R. Shah", role: "Co-Founder & Managing Director", entity: "TruVedika", theme: "navy" },
-  { name: "Mr. Hemant R. Shah", role: "Managing Director", entity: "SCIBEX Pharma", theme: "navy" },
-  { name: "Harvinder Singh", role: "CEO & Operational Partner", entity: "SCIBEX Biosciences Inc.", theme: "gold" },
-  { name: "Mrs. Amandeep Kaur", role: "Co-Founder", entity: "SCIBEX Biosciences Inc.", theme: "gold" },
-  { name: "Group Stewardship", role: "Managed by SCIBEX Biosciences Group", entity: "SCIBEX IMEX & SCIBEX Quantum Intelligence", theme: "navy" },
-];
+// Leadership. The approved roster is maintained in leadership-data.mjs.
+export { leaders };
 
 // Animated metrics.
 export const metrics = [
@@ -288,6 +290,6 @@ export const partnerTypes = [
 export const news = [
   { tag: "Group", title: "SCIBEX Biosciences Group formalises its five-division structure", excerpt: "Pharma, TruVedika, Functional Beverages, IMEX and Quantum Intelligence united under one governance framework." },
   { tag: "USA", title: "SCIBEX Biosciences Inc. anchors the group's US expansion", excerpt: "The New York entity establishes the platform for international growth and trade coordination." },
-  { tag: "Beverages", title: "Functional beverage portfolio takes shape with HerVolt™, SugarShield™ & VigorX™", excerpt: "Three purpose-built brands lead the division's challenger strategy." },
+  { tag: "Beverages", title: "Functional beverage portfolio takes shape with HerVolt, SugarShield & VigorX", excerpt: "Three purpose-built brands lead the division's challenger strategy." },
   { tag: "Innovation", title: "SCIBEX Quantum Intelligence outlines its preventive-health roadmap", excerpt: "A long-horizon vision for personalised, intelligence-led care is published." },
 ];

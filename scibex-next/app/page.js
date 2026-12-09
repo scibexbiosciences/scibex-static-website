@@ -2,24 +2,29 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
 import { ArrowRight, Check } from "lucide-react";
 import { company, news } from "@/lib/site-data";
 import { Reveal, SectionHead } from "@/components/UI";
 import { DivisionGrid, LeadershipBlock } from "@/components/Sections";
 import Metrics from "@/components/Metrics";
+import ScientificHeroArt from "@/components/ScientificHeroArt";
+import SoundToggle from "@/components/SoundToggle";
 
 export default function Home() {
+  const reduceMotion = useReducedMotion();
   return (
     <>
       {/* HERO */}
-      <section className="relative bg-navy-deep text-white overflow-hidden pt-28 pb-32">
+      <section className="hero-section relative bg-navy-deep text-white overflow-hidden">
         <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_78%_18%,rgba(43,143,224,0.32),transparent_70%),radial-gradient(ellipse_50%_60%_at_12%_90%,rgba(16,128,106,0.28),transparent_70%),linear-gradient(160deg,#06132b,#0a1f44_55%,#102a55)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_78%_18%,rgba(85,207,222,0.20),transparent_70%),radial-gradient(ellipse_50%_60%_at_12%_90%,rgba(126,105,212,0.14),transparent_70%),linear-gradient(160deg,#10151b,#171e27_55%,#10151b)]" />
           <div className="absolute inset-0 bg-grid opacity-40" />
         </div>
-        <div className="wrap relative z-10 max-w-4xl">
+        <ScientificHeroArt />
+        <div className="wrap hero-copy relative z-10 max-w-4xl">
           <motion.div
-            initial={{ opacity: 0, y: 22 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.07] border border-white/15 text-[0.76rem] tracking-[0.14em] uppercase text-[#cdd6e4] mb-7"
@@ -28,7 +33,7 @@ export default function Home() {
             Integrated Global Biosciences · India & USA
           </motion.div>
           <motion.h1
-            initial={{ opacity: 0, y: 28 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 28 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
             className="text-[clamp(2.6rem,5.6vw,4.6rem)] font-semibold tracking-[-0.025em] mb-6"
@@ -39,7 +44,7 @@ export default function Home() {
             </span>
           </motion.h1>
           <motion.p
-            initial={{ opacity: 0, y: 28 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 28 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2 }}
             className="text-lg text-slate-300 font-light max-w-2xl mb-9"
@@ -49,37 +54,28 @@ export default function Home() {
             vision.
           </motion.p>
           <motion.div
-            initial={{ opacity: 0, y: 28 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 28 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.3 }}
-            className="flex flex-wrap gap-3.5"
+            className="hero-actions"
           >
-            <Link href="/group-companies" className="btn btn-gold">
-              Explore SCIBEX <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link href="/contact" className="btn btn-ghost">Contact Us</Link>
-            <a href={company.truvedikaSite} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
-              Visit TruVedika
-            </a>
-            <Link href="/investor-partners" className="btn btn-ghost">Partner With Us</Link>
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, y: 28 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.4 }}
-            className="flex flex-wrap gap-9 mt-14 pt-8 border-t border-white/10"
-          >
-            {[
-              ["2", "Registered Global Entities"],
-              ["5", "Core Business Divisions"],
-              ["2", "India & USA Headquarters"],
-              ["1", "Integrated Biosciences Platform"],
-            ].map(([n, l]) => (
-              <div key={l}>
-                <div className="font-serif text-2xl text-white font-semibold">{n}</div>
-                <div className="text-[0.78rem] text-slate-400 tracking-wide uppercase">{l}</div>
-              </div>
-            ))}
+            <div className="hero-primary-actions">
+              <Link href="/quantum-intelligence" className="btn btn-cyan">
+                Explore the Platform <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link href="/investor-partners" className="btn btn-ghost">
+                Discuss a Partnership
+              </Link>
+              <SoundToggle />
+            </div>
+            <div className="hero-secondary-actions">
+              <Link href="/group-companies" className="btn btn-ghost">Explore SCIBEX</Link>
+              <Link href="/contact" className="btn btn-ghost">Contact Us</Link>
+              <a href={company.truvedikaSite} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+                Visit TruVedika
+              </a>
+              <Link href="/investor-partners" className="btn btn-ghost">Partner With Us</Link>
+            </div>
           </motion.div>
         </div>
       </section>

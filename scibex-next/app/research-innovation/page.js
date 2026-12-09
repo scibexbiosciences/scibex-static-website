@@ -1,12 +1,14 @@
 import PageHero from "@/components/PageHero";
 import { Reveal, SectionHead, DivisionIcon } from "@/components/UI";
 import { CtaBand } from "@/components/Sections";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata = {
+export const metadata = createPageMetadata({
   title: "Research & Innovation",
   description:
     "How SCIBEX Biosciences Group approaches research, development and innovation — including the SCIBEX Quantum Intelligence preventive-health roadmap.",
-};
+  path: "/research-innovation/",
+});
 
 const focusAreas = [
   { t: "AI health ecosystem", d: "A vision for connected personal health intelligence across the SCIBEX platform." },
@@ -40,7 +42,7 @@ export default function ResearchPage() {
               digital health roadmap.
             </p>
             <p className="text-slate">
-              SCIBEX Quantum Intelligence — the group's corporate innovation division — articulates
+              SCIBEX Quantum Intelligence — the group&apos;s corporate innovation division — articulates
               this roadmap. It is a forward-looking vision rather than a finished product, and is
               described honestly as such.
             </p>
@@ -85,7 +87,7 @@ export default function ResearchPage() {
           </div>
           <Reveal>
             <p className="text-xs text-slate text-center mt-10 max-w-2xl mx-auto">
-              Roadmap items describe SCIBEX's intended direction of development. They are not
+              Roadmap items describe SCIBEX&apos;s intended direction of development. They are not
               claims of current capability, certification or regulatory approval.
             </p>
           </Reveal>

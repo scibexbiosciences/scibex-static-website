@@ -1,12 +1,14 @@
 import PageHero from "@/components/PageHero";
 import { SectionHead } from "@/components/UI";
 import { DivisionGrid, CtaBand } from "@/components/Sections";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata = {
+export const metadata = createPageMetadata({
   title: "Group Companies",
   description:
     "Explore the five divisions of SCIBEX Biosciences Group: SCIBEX Pharma, TruVedika, Functional Beverages, SCIBEX IMEX and SCIBEX Quantum Intelligence.",
-};
+  path: "/group-companies/",
+});
 
 export default function GroupCompaniesPage() {
   return (
@@ -25,7 +27,7 @@ export default function GroupCompaniesPage() {
             intro="Every SCIBEX division shares one design family and one set of values — a master-brand architecture that signals trust across pharmaceuticals, wellness, beverages, trade and innovation."
             center
           />
-          <DivisionGrid showCta={false} />
+          <DivisionGrid showCta={false} showLogos />
         </div>
       </section>
 

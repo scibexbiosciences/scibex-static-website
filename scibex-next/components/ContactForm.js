@@ -15,7 +15,7 @@ const initial = {
 
 export default function ContactForm() {
   const [form, setForm] = useState(initial);
-  const [status, setStatus] = useState("idle"); // idle | sending | success | fallback | error
+  const [status, setStatus] = useState("idle");
 
   const update = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
@@ -31,28 +31,10 @@ export default function ContactForm() {
     return `mailto:${company.email}?subject=${subject}&body=${body}`;
   };
 
-  const onSubmit = async (e) => {
+  const onSubmit = (e) => {
     e.preventDefault();
-    setStatus("sending");
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
-      });
-      const data = await res.json();
-      if (res.ok && data.delivered) {
-        setStatus("success");
-        setForm(initial);
-      } else {
-        // API reachable but no mail transport configured — fall back to mail client.
-        window.location.href = buildMailto();
-        setStatus("fallback");
-      }
-    } catch {
-      window.location.href = buildMailto();
-      setStatus("fallback");
-    }
+    window.location.href = buildMailto();
+    setStatus("fallback");
   };
 
   const field =
@@ -61,54 +43,54 @@ export default function ContactForm() {
 
   return (
     <div className="bg-white border border-navy/10 rounded-xl p-7 sm:p-9 shadow-md">
-      <form onSubmit={onSubmit} noValidate>
+      <form onSubmit={onSubmit}>
         <div className="grid sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-semibold text-navy mb-1.5 tracking-wide">
+            <label htmlFor="contact-full-name" className="block text-xs font-semibold text-navy mb-1.5 tracking-wide">
               Full Name <span className="text-red-700">*</span>
             </label>
-            <input name="fullName" value={form.fullName} onChange={update} required
+            <input id="contact-full-name" name="fullName" autoComplete="name" value={form.fullName} onChange={update} required
               placeholder="Your name" className={field} />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-navy mb-1.5 tracking-wide">
+            <label htmlFor="contact-company" className="block text-xs font-semibold text-navy mb-1.5 tracking-wide">
               Company Name
             </label>
-            <input name="company" value={form.company} onChange={update}
+            <input id="contact-company" name="company" autoComplete="organization" value={form.company} onChange={update}
               placeholder="Your organisation" className={field} />
           </div>
         </div>
 
         <div className="grid sm:grid-cols-2 gap-4 mt-4">
           <div>
-            <label className="block text-xs font-semibold text-navy mb-1.5 tracking-wide">
-              Email <span className="text-red-700">*</span>
+            <label htmlFor="contact-email" className="block text-xs font-semibold text-navy mb-1.5 tracking-wide">
+              Email (optional)
             </label>
-            <input type="email" name="email" value={form.email} onChange={update} required
+            <input id="contact-email" type="email" name="email" autoComplete="email" value={form.email} onChange={update}
               placeholder="you@company.com" className={field} />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-navy mb-1.5 tracking-wide">
+            <label htmlFor="contact-phone" className="block text-xs font-semibold text-navy mb-1.5 tracking-wide">
               Phone
             </label>
-            <input type="tel" name="phone" value={form.phone} onChange={update}
+            <input id="contact-phone" type="tel" name="phone" autoComplete="tel" value={form.phone} onChange={update}
               placeholder="+__ _______" className={field} />
           </div>
         </div>
 
         <div className="grid sm:grid-cols-2 gap-4 mt-4">
           <div>
-            <label className="block text-xs font-semibold text-navy mb-1.5 tracking-wide">
+            <label htmlFor="contact-country" className="block text-xs font-semibold text-navy mb-1.5 tracking-wide">
               Country
             </label>
-            <input name="country" value={form.country} onChange={update}
+            <input id="contact-country" name="country" autoComplete="country-name" value={form.country} onChange={update}
               placeholder="Country" className={field} />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-navy mb-1.5 tracking-wide">
+            <label htmlFor="contact-inquiry-type" className="block text-xs font-semibold text-navy mb-1.5 tracking-wide">
               Inquiry Type <span className="text-red-700">*</span>
             </label>
-            <select name="inquiryType" value={form.inquiryType} onChange={update} required
+            <select id="contact-inquiry-type" name="inquiryType" value={form.inquiryType} onChange={update} required
               className={field}>
               <option value="">Select an option</option>
               {inquiryTypes.map((t) => (
@@ -119,38 +101,32 @@ export default function ContactForm() {
         </div>
 
         <div className="mt-4">
-          <label className="block text-xs font-semibold text-navy mb-1.5 tracking-wide">
+          <label htmlFor="contact-message" className="block text-xs font-semibold text-navy mb-1.5 tracking-wide">
             Message <span className="text-red-700">*</span>
           </label>
-          <textarea name="message" value={form.message} onChange={update} required
+          <textarea id="contact-message" name="message" value={form.message} onChange={update} required
             placeholder="Tell us how we can help..."
             className={`${field} min-h-[110px] resize-y`} />
         </div>
 
-        <button type="submit" disabled={status === "sending"}
-          className="btn btn-navy w-full justify-center mt-5 disabled:opacity-60">
-          {status === "sending" ? "Sending…" : "Send Inquiry to SCIBEX"}
+        <button type="submit" className="btn btn-navy w-full justify-center mt-5">
+          Prepare Inquiry in Email
         </button>
 
-        {status === "success" && (
-          <p className="mt-3.5 px-4 py-3 rounded-md text-sm bg-emerald/10 border border-emerald/30 text-emerald">
-            Thank you — your inquiry has been received. Our team will be in touch shortly.
-          </p>
-        )}
         {status === "fallback" && (
-          <p className="mt-3.5 px-4 py-3 rounded-md text-sm bg-gold/10 border border-gold/40 text-[#8a6d20]">
-            Your email client is opening with your inquiry ready to send to our team.
-          </p>
-        )}
-        {status === "error" && (
-          <p className="mt-3.5 px-4 py-3 rounded-md text-sm bg-red-50 border border-red-200 text-red-700">
-            Something went wrong. Please email us directly at {company.email}.
+          <p role="status" aria-live="polite" className="mt-3.5 px-4 py-3 rounded-md text-sm bg-gold/10 border border-gold/40 text-[#8a6d20]">
+            Your email app should open with the inquiry ready. Review it and press Send in your
+            email app; if it does not open, email{" "}
+            <a className="font-semibold underline" href={`mailto:${company.email}`}>
+              {company.email}
+            </a>
+            .
           </p>
         )}
 
         <p className="text-xs text-slate mt-3">
-          Your inquiry is directed to {company.email}. Submissions are handled by a server-side
-          API route; if no mail transport is configured, your mail client opens as a fallback.
+          No email service or API key is required. This form prepares a message in your email app;
+          it does not send or store inquiries automatically.
         </p>
       </form>
     </div>

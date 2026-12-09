@@ -1,14 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "framer-motion";
 import { metrics as defaultMetrics } from "@/lib/site-data";
 
 function Counter({ value, label }) {
   const [count, setCount] = useState(0);
+  const reduceMotion = useReducedMotion();
   const ref = useRef(null);
   const done = useRef(false);
 
   useEffect(() => {
+    if (reduceMotion) return;
     const el = ref.current;
     if (!el) return;
     const io = new IntersectionObserver(
@@ -32,7 +35,7 @@ function Counter({ value, label }) {
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [value]);
+  }, [reduceMotion, value]);
 
   return (
     <div
@@ -40,7 +43,7 @@ function Counter({ value, label }) {
       className="text-center px-4 py-5 border-r border-white/10 last:border-r-0 max-lg:border-b"
     >
       <div className="font-serif font-semibold text-[clamp(2.4rem,4vw,3.4rem)] bg-gradient-to-r from-white to-gold-soft bg-clip-text text-transparent">
-        {count}
+        {reduceMotion ? value : count}
       </div>
       <div className="text-sm text-[#aab5c8] mt-1.5">{label}</div>
     </div>
@@ -50,7 +53,7 @@ function Counter({ value, label }) {
 export default function Metrics({ items = defaultMetrics }) {
   return (
     <section className="bg-navy-deep relative overflow-hidden py-20">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_80%_at_80%_50%,rgba(43,143,224,0.18),transparent_70%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_80%_at_80%_50%,rgba(73,191,208,0.14),transparent_70%)]" />
       <div className="wrap relative z-10">
         <div className="grid grid-cols-2 lg:grid-cols-5">
           {items.map((m) => (

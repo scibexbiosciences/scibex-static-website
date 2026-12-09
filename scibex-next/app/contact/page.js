@@ -3,12 +3,14 @@ import { Reveal } from "@/components/UI";
 import ContactForm from "@/components/ContactForm";
 import { company } from "@/lib/site-data";
 import { Mail, MapPin, Globe } from "lucide-react";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata = {
+export const metadata = createPageMetadata({
   title: "Contact Us",
   description:
     "Contact SCIBEX Biosciences Group for investor, partnership, distributor, manufacturing, export, product, media and career inquiries.",
-};
+  path: "/contact/",
+});
 
 export default function ContactPage() {
   const details = [
@@ -23,7 +25,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Contact Us"
         title="Let’s start a conversation"
-        intro="Whether you are an investor, distributor, manufacturer or media partner, our team will route your inquiry to the right division."
+        intro="Whether you are an investor, distributor, manufacturer or media partner, prepare a structured inquiry for our team."
       />
 
       <section className="py-[100px]">
@@ -34,8 +36,8 @@ export default function ContactPage() {
               Direct lines to the SCIBEX group
             </h2>
             <p className="text-slate mb-8">
-              Use the form to send a structured inquiry, or reach us directly through the details
-              below. Inquiries are directed to our business team.
+              Use the form to prepare a structured email inquiry, or reach us directly through the
+              details below. Your email app sends the message only after you review and send it.
             </p>
             <div className="flex flex-col gap-5">
               {details.map((d) => (

@@ -2,12 +2,14 @@ import PageHero from "@/components/PageHero";
 import { Reveal, SectionHead } from "@/components/UI";
 import { CtaBand } from "@/components/Sections";
 import { partnerTypes } from "@/lib/site-data";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata = {
+export const metadata = createPageMetadata({
   title: "Investor & Partner Relations",
   description:
     "Partnership and investor relations at SCIBEX Biosciences Group — strategic alliances, manufacturing, distribution, export, research and technology collaboration.",
-};
+  path: "/investor-partners/",
+});
 
 export default function InvestorPartnersPage() {
   return (
@@ -67,7 +69,7 @@ export default function InvestorPartnersPage() {
               A single conversation can open collaboration across the whole group.
             </p>
             <p className="text-slate">
-              The group's India–USA structure also positions partners for cross-border opportunity,
+              The group&apos;s India–USA structure also positions partners for cross-border opportunity,
               coordinated through SCIBEX IMEX.
             </p>
           </Reveal>
