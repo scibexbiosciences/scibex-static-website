@@ -81,8 +81,9 @@ Most company content — divisions, addresses, navigation, metrics and news — 
   homepage and `/leadership`; use approved headshots only if they are supplied in `public/`.
 - **Product labels:** update the division product names and tags in `lib/site-data.js`. Public
   components normalize a trailing `™` or ` TM` through `lib/product-name.mjs`.
-- **Motion:** adjust the hero point-field timing in `app/globals.css` and scroll-reveal behavior in
-  `components/UI.js`. Keep the static/reduced-motion presentation intact.
+- **Motion:** adjust the 3D molecular drift and division-card tilt in `app/globals.css`, and
+  scroll-reveal behavior in `components/UI.js`. Keep interactions subtle and preserve the
+  reduced-motion presentation.
 - **Audio:** `components/SoundToggle.js` creates its quiet ambient audio only after an explicit
   opt-in (or a saved opt-in), remembers the choice, and pauses when the page is hidden.
 - **Platform diagram:** the conceptual, non-clinical roadmap sequence is in
@@ -114,9 +115,10 @@ The supplied company logos are **already integrated** and live in `public/`:
 - `logo-imex-division.png` — SCIBEX IMEX
 - `logo-ai-division.png` — SCIBEX Quantum Intelligence
 
-The header uses the navy master logo; the footer uses the white version. The four divisions
-with supplied logos display them on their individual pages and the Group Companies page.
-Functional Beverages intentionally keeps its beverage icon and has no division logo.
+The header uses the navy master logo; the footer uses the white version. The four divisions with supplied logos display them on the homepage, their individual pages and
+the Group Companies page. Functional Beverages has no standalone logo asset, so its cards use the
+master logo with a “Functional Beverages” text lockup; this is a co-branded fallback, not a new
+official logo.
 
 Division logo paths are maintained in `lib/site-data.js`. Keep the logo cards on a light
 background so the supplied artwork remains legible.
