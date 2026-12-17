@@ -4,10 +4,11 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import PageHero from "@/components/PageHero";
-import { Reveal, SectionHead, DivisionIcon } from "@/components/UI";
+import { Reveal, SectionHead } from "@/components/UI";
 import { CtaBand } from "@/components/Sections";
 import { normalizeProductName } from "@/lib/product-name.mjs";
 import PlatformSequence from "@/components/PlatformSequence";
+import DivisionLogo from "@/components/DivisionLogo";
 
 const visualBg = {
   medical: "bg-gradient-to-br from-navy to-medical",
@@ -105,38 +106,17 @@ export default function DivisionPage({ division, index }) {
             </Link>
           </Reveal>
           <Reveal delay={0.1}>
-            {d.logo ? (
-              <div className="relative overflow-hidden rounded-xl shadow-lg">
-                <div className="bg-white grid place-items-center p-12 min-h-[300px]">
-                  <Image
-                    src={d.logo}
-                    alt={`${d.name} logo`}
-                    width={500}
-                    height={500}
-                    className="object-contain max-h-[230px] w-auto"
-                  />
-                </div>
-                <div className={`p-6 text-white ${visualBg[d.accent]}`}>
-                  <span className="text-[0.72rem] tracking-[0.18em] uppercase opacity-75">
-                    {d.kicker}
-                  </span>
-                  <p className="text-white/90 text-sm mt-1.5">{d.summary}</p>
-                </div>
+            <div className="relative overflow-hidden rounded-xl shadow-lg">
+              <div className="bg-white grid place-items-center px-8 py-6 min-h-[300px]">
+                <DivisionLogo division={d} size="feature" />
               </div>
-            ) : (
-              <div
-                className={`relative overflow-hidden rounded-xl p-11 min-h-[360px] flex flex-col justify-end text-white shadow-lg ${visualBg[d.accent]}`}
-              >
-                <div className="absolute top-7 right-7 opacity-[0.16]">
-                  <DivisionIcon type={d.icon} className="w-32 h-32" />
-                </div>
+              <div className={`p-6 text-white ${visualBg[d.accent]}`}>
                 <span className="text-[0.74rem] tracking-[0.18em] uppercase opacity-70">
                   {d.kicker}
                 </span>
-                <div className="font-serif text-[1.7rem] my-2">{d.name}</div>
-                <p className="text-white/85 text-sm">{d.summary}</p>
+                <p className="text-white/90 text-sm mt-1.5">{d.summary}</p>
               </div>
-            )}
+            </div>
           </Reveal>
         </div>
       </section>

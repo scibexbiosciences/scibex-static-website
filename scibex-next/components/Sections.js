@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { divisions, leaders } from "@/lib/site-data";
 import { Reveal, Stagger, StaggerItem, SectionHead, DivisionIcon } from "@/components/UI";
+import DivisionLogo from "@/components/DivisionLogo";
 import { normalizeProductName } from "@/lib/product-name.mjs";
 
 const accentBg = {
@@ -15,22 +15,16 @@ const accentBg = {
 };
 
 // --- Division cards grid ---
-export function DivisionGrid({ showCta = true, showLogos = false }) {
+export function DivisionGrid({ showCta = true, showLogos = true }) {
   return (
     <Stagger className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
       {divisions.map((d) => (
         <StaggerItem key={d.slug}>
-          <div className="group bg-white border border-navy/10 rounded-[10px] p-8 h-full flex flex-col relative overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg">
+          <div className="division-card group bg-white border border-navy/10 rounded-[10px] p-8 h-full flex flex-col relative overflow-hidden">
             <div className="absolute left-0 top-0 h-[3px] w-full bg-gradient-to-r from-medical to-emerald scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-            {showLogos && d.logo ? (
-              <div className="relative mb-5 h-40 w-full overflow-hidden rounded-[9px] border border-navy/10 bg-white">
-                <Image
-                  src={d.logo}
-                  alt={`${d.name} logo`}
-                  fill
-                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                  className="object-contain p-3"
-                />
+            {showLogos ? (
+              <div className="division-card-brand relative mb-5 w-full overflow-hidden rounded-[9px] border border-navy/10 bg-white">
+                <DivisionLogo division={d} />
               </div>
             ) : (
               <div className={`w-14 h-14 rounded-[9px] grid place-items-center mb-5 text-white ${accentBg[d.accent]}`}>
